@@ -1,0 +1,149 @@
+516. Longest Palindromic Subsequence
+
+
+Given a string s, find the longest palindromic subsequence's length in s.
+
+A subsequence is a sequence that can be derived from another sequence by deleting some or no elements without changing the order of the remaining elements.
+
+
+
+
+
+
+1️⃣ How to THINK your way to the DP (mental process)
+Step 1: Ask → What does the property depend on?
+
+For palindrome:
+
+A palindrome is defined by symmetry
+
+Symmetry depends on both ends
+
+👉 So the state cannot be prefix-based
+👉 It must “look inward from two ends”
+
+That immediately suggests:
+
+consider a substring s[i..j]
+
+
+This is the key mental trigger.
+
+Step 2: Decide the DP state
+
+Once you say “substring”, the state is almost forced:
+
+dp[i][j] = best answer inside s[i..j]
+
+
+If the problem asks “longest / minimum / maximum”, DP is almost guaranteed.
+
+Step 3: Reduce the problem size in a valid way
+
+Now fix (i, j) and think:
+
+How can a palindrome inside s[i..j] be formed?
+
+Only two logical possibilities exist:
+
+Case A: Use both ends
+
+Only possible if s[i] == s[j]
+
+Then the inner part must itself be a palindrome
+
+So:
+
+2 + dp[i+1][j-1]
+
+Case B: Don’t use one of the ends
+
+Drop s[i] → dp[i+1][j]
+
+Drop s[j] → dp[i][j-1]
+
+No other choices exist.
+
+This gives the transition naturally, not by memorization.
+
+Step 4: Identify base cases
+
+Shrink until trivial:
+
+Single character → palindrome length = 1
+
+Empty interval → 0
+
+These are unavoidable.
+
+Step 5: Decide DP fill order (this is mechanical)
+
+Ask:
+
+What smaller states does dp[i][j] depend on?
+
+Answer:
+
+dp[i+1][j-1]
+dp[i+1][j]
+dp[i][j-1]
+
+
+All have shorter interval length.
+
+👉 Therefore:
+
+iterate by increasing substring length
+
+
+This is not a trick, it’s forced by dependencies.
+
+2️⃣ Crisp DP logic (memorize this template)
+🔹 State
+dp[i][j] = length of longest palindromic subsequence in s[i..j]
+
+🔹 Transition
+if s[i] == s[j]:
+    dp[i][j] = 2 + dp[i+1][j-1]
+else:
+    dp[i][j] = max(dp[i+1][j], dp[i][j-1])
+
+🔹 Base cases
+dp[i][i] = 1
+dp[i][j] = 0  (i > j)
+
+🔹 Order
+for len = 2 .. n:
+    for all i:
+        j = i + len - 1
+
+
+
+
+Solution:
+
+class Solution {
+public:
+    int longestPalindromeSubseq(string s) {
+        vector<vector<int>>dp(s.length(),vector<int>(s.length(),0));
+
+        for(int i=0;i<s.length();i++){
+            dp[i][i]=1;
+        }
+
+        for(int len=2;len<=s.length();len++){
+            for(int i=0;i<=s.length()-len;i++){
+                int j=i+len-1;
+                if(s[i]==s[j]){
+                    dp[i][j]=2+dp[i+1][j-1];
+                }
+                else{
+                    dp[i][j]=max(dp[i+1][j],dp[i][j-1]);
+                }
+            }
+        }
+
+        return dp[0][s.length()-1];
+
+    }
+};
