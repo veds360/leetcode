@@ -13,7 +13,7 @@ def diagnose_allergies() -> bool:
         or ask_question("Do you have red watery eyes?")
     )
 
-
+    
 def diagnose_fever() -> bool:
     return (
         ask_question("Do you have a temperature above 37.5°C?")

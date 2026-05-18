@@ -1,0 +1,41 @@
+body{
+    display: flex;
+    justify-content: center;
+}
+
+.chat-container{
+    width: 350px;
+    border: 1px solid black;
+    text-align: center;
+}
+
+.chat-box{
+    height: 400px;
+    padding: 10px;
+}
+
+.header{
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+.user{
+    text-align: right;
+    color:green;
+}
+
+.input-area{
+    display: flex;
+    padding: 2px;
+    
+}
+
+input{
+    flex: 1;
+}
+
+button{
+    background: black;
+    color: white;
+}
